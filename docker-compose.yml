@@ -1,0 +1,61 @@
+# # version: '3.8'
+services:
+  backend:
+    build:
+      context:  /home/priyanka/Downloads/Backend-server--apiLearnning-branch/new-backend-server
+      dockerfile: Dockerfile
+    container_name: shonaz-backend
+    ports:
+      - "4000:4000"
+    networks:
+      - shonaz-net                
+    environment:
+      - IS_DOCKER=true
+      - REDIS_URL=redis://redis:6379
+      - MONGO_URI=mongodb://mongo:27017/Shonaz
+
+    depends_on:
+      - mongo
+      - redis  
+
+
+  frontend:
+    build:
+      context:  /home/priyanka/Documents/Shonaz-Be-Natural-master/Shonaz-Be-Natural
+      dockerfile: Dockerfile
+      args:
+       - RREACT_APP_API_URL=http://backend:4000
+    container_name: shonaz-frontend
+    ports:
+      - "3000:80"
+    networks:
+      - shonaz-net
+    depends_on:
+      - backend
+
+  mongo:
+    image: mongo
+    container_name: mongo-container
+    ports:
+      - "27017:27017"
+    networks:
+      - shonaz-net
+    volumes:
+      - mongo-data:/data/db
+
+  redis:
+    image: redis
+    container_name: redis-container
+    ports:
+      - "6380:6379"
+    networks:
+      - shonaz-net  
+      
+volumes:
+  mongo-data:
+    name: mongo-data
+
+networks:
+  shonaz-net:
+    driver: bridge
+

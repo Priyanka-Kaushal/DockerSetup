@@ -1,0 +1,41 @@
+# version: '3.8'
+
+# services:
+#   postgres:
+#     image: postgres:15
+#     container_name: keycloak_postgres
+#     environment:
+#       POSTGRES_DB: keycloak
+#       POSTGRES_USER: my-admin
+#       POSTGRES_PASSWORD: admin
+#     volumes:
+#       - postgres_data:/var/lib/postgresql/data
+#     networks:
+#       - shonaz-net
+
+#   keycloak:
+#     image: quay.io/keycloak/keycloak:latest
+#     container_name: keycloak
+#     command: start-dev
+#     environment:
+#       # Use new recommended env variables for admin user creation:
+#       KC_BOOTSTRAP_ADMIN_USERNAME: my-admin
+#       KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+#       KC_DB: postgres
+#       KC_DB_URL: jdbc:postgresql://keycloak_postgres:5432/keycloak
+#       KC_DB_USERNAME: my-admin
+#       KC_DB_PASSWORD: admin
+#     ports:
+#       - "8080:8080"
+#     depends_on:
+#       - postgres
+#     networks:
+#       - shonaz-net
+
+# volumes:
+#   postgres_data:
+
+# networks:
+#   shonaz-net:
+#     external: true
+
